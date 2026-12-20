@@ -176,3 +176,21 @@ Ensure your MongoDB collection has a text index on the searchable fields. The te
 - Full-text search requires a text index on the MongoDB collection
 - MongoDB Atlas free tier supports text search
 - Ensure your MongoDB instance has network access enabled for Vercel's IP addresses
+
+## Participants
+
+Run `npm start` with MONGODB_URI configured, then visit
+`http://127.0.0.1:3000/?tab=participants` (or your configured PORT).
+The default All participants profile pools every MongoDB entry. Selecting a
+name limits the profile to that author. Both views count repeated tracks
+and keep missing or nonstandard genre labels in the denominator.
+The recent period uses the most recent half of appearances, rounded up
+and capped at four. Everyone with one year gets a snapshot.
+
+Optional AI summaries use a server-side OPENAI_API_KEY in .env.local.
+Restart after changing environment variables. The server sends the profile scope and genre shares by period to the OpenAI
+Responses API with storage disabled. The model writes a headline and short
+summary. The profile includes the calculated statistics separately.
+GPT-4.1 mini runs on profile demand. The in-memory cache is shared by requests
+in the same server process and lost on a cold start. A statistical summary
+is always available without API access. Test with `node --test test/participant.test.js`.

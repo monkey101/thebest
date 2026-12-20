@@ -1,0 +1,44 @@
+#participants {color:#302c49; font-variant-numeric:tabular-nums}
+.people-head {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+#participants h2 {margin:0}
+#participants select {font:inherit;background:white;color:#352f56;max-width:100%;padding:9px 14px;border:1px solid #d6d4e4;border-radius:8px;margin-left:6px}
+#participants label {font-size:14px;font-weight:600}
+#participants button {font:inherit;cursor:pointer;color:inherit}
+.bio-card {display:grid;grid-template-columns:2fr 1fr;gap:36px;padding:32px;border-radius:16px;background:linear-gradient(115deg,#302861,#554399);color:white;align-items:center}
+.bio-card small {font-size:12px;color:#ded9ff;letter-spacing:.04em}
+.bio-card h3 {font-size:34px;margin:6px 0}
+.bio-card h4 {font-size:20px;font-weight:700;line-height:1.3;margin:0 0 6px}
+.bio-card p {line-height:1.55;margin-bottom:10px;max-width:65ch}
+.bio-stats {display:grid;grid-template-columns:1fr 1fr;gap:18px;border-left:1px solid #ffffff45;padding-left:32px;font-size:14px;color:#e3defc}
+.bio-stats b {display:block;font-size:25px;color:white}
+.timeline-heading {margin:32px 0 16px;font-size:19px}
+.person-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,32%);gap:30px;align-items:start}
+.profile-legend {display:flex;gap:3px;flex-wrap:wrap;margin-bottom:14px}
+#participants .profile-legend button {font-size:13px;border:0;background:none;padding:6px;border-radius:6px}
+#participants .profile-legend button:is(:hover,[aria-pressed=true]),.history-year:is(:hover,[aria-pressed=true]) {background:#efedff}
+#participants i {display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+#participants .history-year {display:grid;align-items:center;grid-template-columns:42px 1fr 75px;width:100%;gap:8px;font-size:14px;padding:9px 6px;border:none;border-radius:6px;background-color:transparent;text-align:left}
+#participants .history-year:is(:hover,[aria-pressed=true]) {background:#efedff}
+.history-year>span:last-child {text-align:right;color:#5a5770;font-size:13px}
+.mix-bar {display:flex;background:#f0eff5;height:19px;overflow:hidden;border-radius:4px}
+.person-note {font-size:13px;color:#69667d;line-height:1.5;margin:14px 6px}
+.year-detail {border:1px solid #e6e4f0;border-radius:14px;padding:20px;background:#faf9ff}
+.year-detail h4 {margin:19px 0 6px}
+.year-detail li {display:flex;gap:10px;justify-content:space-between;font-size:14px;padding:6px 0}
+.year-detail li b {white-space:nowrap;font-weight:500}
+.year-detail a {color:#5146ab;text-underline-offset:3px;overflow-wrap:anywhere}
+.open-list {display:block;margin:14px 0;font-size:14px}
+@media(max-width:800px){
+ .person-grid,.bio-card {grid-template-columns:1fr;gap:18px}
+ .bio-card {padding:20px}
+ .bio-stats {grid-template-columns:repeat(4,1fr);padding:14px 0 0;border:none;border-top:1px solid #ffffff45;gap:6px;font-size:12px}
+ .bio-stats b {font-size:21px}
+ .year-detail {grid-row:2}
+ #participants .history-year {min-height:44px}
+}
+@media(max-width:480px){
+ #participants {padding:14px}
+ #participants .history-year {grid-template-columns:35px 1fr 64px;gap:6px}
+ .tab-btn {padding:12px 6px;font-size:14px}
+ .bio-stats {grid-template-columns:1fr 1fr}
+}

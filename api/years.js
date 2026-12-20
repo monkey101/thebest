@@ -3,7 +3,7 @@ const connectDB = require('./_db');
 module.exports = async (req, res) => {
   try {
     const Track = await connectDB();
-    const years = await Track.distinct('year').sort();
+    const years = (await Track.distinct('year')).sort();
     res.status(200).json(years);
   } catch (error) {
     console.error('Error fetching years:', error);

@@ -57,7 +57,9 @@ function switchToTab(tabName, params = {}, clearAll = false) {
     });
   }
 
-  window.history.pushState({}, '', url);
+  if (tabName !== 'participants') url.searchParams.delete('person');
+  if (url.href !== location.href) window.history.pushState({}, '', url);
+  if (tabName === 'participants') showParticipant(url.searchParams.get('person'));
 }
 
 // Load URL state on page load
