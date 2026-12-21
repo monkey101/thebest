@@ -11,6 +11,7 @@ A database-driven website to store and browse music playlists organized by year,
 - **Expandable track lists** - Playlists display the first 10 tracks with a clickable link to show/hide remaining tracks
 - **Interactive track details** - Click on artist or album names to search for related tracks
 - **Spotify integration** - Direct links to search for tracks on Spotify
+- **Check Dupes** - Check a public Spotify playlist against the archive and see where each matching track appeared
 - **Charts** - Charts, driven by MongoDB Atlas Charts, provide visualizations of data over time
 - **Database-driven** - All data stored in MongoDB, read-only web interface
 - **Vercel deployment** - Easily deploy to Vercel with serverless functions
@@ -154,9 +155,16 @@ Ensure your MongoDB collection has a text index on the searchable fields. The te
 - `GET /api/playlists?year=YYYY` - Get all playlists for a specific year
 - `GET /api/playlists-by-author?author=NAME` - Get all playlists by a specific author
 - `GET /api/search?q=query` - Search tracks using MongoDB full-text search
+- `POST /api/check-dupes` with `{"playlist":"spotify:playlist:<id>"}` - Compare playlist tracks with the archive
 - `GET /api/health` - Health check endpoint
 
 ## User Interface Features
+
+### Check Dupes
+
+Set `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` in the root `.env.local` for local development or in the Vercel environment for deployment. The checker uses Spotify app credentials to read public playlists that the app can access.
+
+Open **Check Dupes** and paste a Spotify playlist URI or share link. Exact matches use a Spotify track ID or an ISRC when one is stored. Older rows can match by normalized title and primary artist, with a duration within three seconds shown as a likely match. Candidates with missing or different durations are shown as possible matches. Each result lists where the track appeared, including the playlist, author, and year.
 
 ### Playlist Display
 - Each playlist shows the first 10 tracks by default

@@ -19,6 +19,7 @@
       <button class="tab-btn active" data-tab="years">Years</button>
       <button class="tab-btn" data-tab="playlists">Playlists</button>
       <button class="tab-btn" data-tab="search">Search</button>
+      <button class="tab-btn" data-tab="check-dupes">Check Dupes</button>
       <button class="tab-btn" data-tab="participants">Participants</button>
       <button class="tab-btn" data-tab="charts">Charts</button>
     </nav>
@@ -67,6 +68,27 @@
       </div>
     </section>
 
+    <section id="check-dupes" class="tab-content">
+      <h2>Check Dupes</h2>
+      <form id="dupesForm">
+        <label for="dupesPlaylist">Spotify playlist URI or share link</label>
+        <div class="search-box">
+          <input id="dupesPlaylist" type="text" required maxlength="2048" autocomplete="off" spellcheck="false">
+          <button id="dupesSubmit" type="submit">Check Dupes</button>
+        </div>
+      </form>
+      <p id="dupesStatus" role="status"></p>
+      <div id="dupesResults" hidden>
+        <div class="dupes-heading">
+          <h3 id="dupesName"></h3>
+          <a id="dupesSpotifyLink" target="_blank" rel="noopener noreferrer">
+            <img src="https://storage.googleapis.com/pr-newsroom-wp/1/2023/05/Spotify_Full_Logo_RGB_Black.png" width="82" alt="Open playlist on Spotify" loading="lazy">
+          </a>
+        </div>
+        <ol id="dupesTracks"></ol>
+      </div>
+    </section>
+
     <section id="participants" class="tab-content">
       <div class="people-head">
         <h2>Participants</h2>
@@ -110,6 +132,7 @@
   </footer>
 
   <script src="participants.js"></script>
+  <script src="check-dupes.js"></script>
   <script src="script.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/_vercel/speed-insights/script.js"></script>

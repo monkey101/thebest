@@ -284,7 +284,8 @@ header p {
   position: relative;
 }
 
-#searchInput {
+#searchInput,
+#dupesPlaylist {
   width: 100%;
   padding: 12px 15px;
   font-size: 1em;
@@ -359,7 +360,8 @@ header p {
   background: #e8e8ff;
 }
 
-#searchBtn {
+#searchBtn,
+#dupesSubmit {
   padding: 12px 30px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
@@ -371,9 +373,85 @@ header p {
   transition: all 0.3s ease;
 }
 
-#searchBtn:hover {
+#searchBtn:hover,
+#dupesSubmit:not(:disabled):hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+#dupesForm label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+#dupesSubmit {
+  flex-shrink: 0;
+}
+
+#dupesSubmit:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+#dupesStatus:not(:empty) {
+  margin-bottom: 16px;
+}
+
+.dupes-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  overflow-wrap: anywhere;
+}
+
+#dupesSpotifyLink img {
+  display: block;
+  margin: 8px;
+}
+
+#dupesTracks {
+  padding-left: 2rem;
+}
+
+#dupesTracks > li {
+  margin: 10px 0;
+  padding: 12px 16px;
+  background: #f9f9f9;
+  border-radius: 5px;
+}
+
+#dupesTracks a {
+  color: #434a9f;
+  font-weight: 600;
+}
+
+#dupesTracks ul {
+  margin: 8px 0 0 1.25rem;
+  color: #444;
+  overflow-wrap: anywhere;
+}
+
+.dupes-badge {
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #e9e9ee;
+  color: #41414a;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.dupes-exact,
+.dupes-likely {
+  background: #e0f3e8;
+  color: #1b5837;
+}
+
+.dupes-possible {
+  background: #fff1d2;
+  color: #744700;
 }
 
 /* Charts Container */

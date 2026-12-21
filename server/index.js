@@ -16,6 +16,7 @@ app.use(express.static(path.join(__dirname, '../public')));
 for (const name of ['authors', 'years', 'playlists', 'playlists-by-author', 'search', 'autocomplete', 'participants']) {
   app.get('/api/' + name, require('../api/' + name));
 }
+app.post('/api/check-dupes', require('../api/check-dupes'));
 
 // Get all playlists for a specific year
 app.get('/api/playlists/:year', async (req, res) => {

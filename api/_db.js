@@ -14,7 +14,9 @@ const trackSchema = new mongoose.Schema({
   time: String,
   genre: String,
   trackNumber: Number,
-  author: String
+  author: String,
+  spotifyTrackId: String,
+  isrc: String
 });
 
 // Atlas Search index is configured in MongoDB Atlas UI
